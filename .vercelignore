@@ -1,0 +1,5 @@
+_private
+supabase
+*.md
+*.py
+.claude

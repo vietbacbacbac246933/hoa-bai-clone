@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị – HÓA BÀI</title>
+<link rel="icon" href="/assets/img/logo-chemplay-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo-chemplay-192.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div class="w hdr"><a href="/" class="logo"><img class="mark" src="/assets/img/logo-chemplay-192.png" alt="" width="48" height="48"><img src="/assets/img/logo-white.svg" alt="HÓA BÀI" width="100" height="40"></a><nav class="always"><a href="#" id="logout" hidden>Đăng xuất</a></nav></div></header>
+<main class="w">
+<section id="setup" hidden class="alert">Chưa kết nối cơ sở dữ liệu. Điền <b>assets/config.js</b> theo file HUONG-DAN.md rồi đưa web lên lại.</section>
+<section id="login" class="narrow" hidden><h2>Đăng nhập quản trị</h2>
+<form id="loginForm"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Mật khẩu<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">Đăng nhập</button></form></section>
+<p id="msg" role="status"></p>
+<div id="panel" hidden>
+<div class="chips" id="tabs"><button class="chip" data-t="orders" aria-pressed="true">Đơn hàng</button><button class="chip" data-t="products" aria-pressed="false">Sản phẩm</button><button class="chip" data-t="settings" aria-pressed="false">Thông tin cửa hàng</button><button class="chip" data-t="account" aria-pressed="false">Mật khẩu</button></div>
+<section data-s="orders"><h2>Đơn hàng</h2><p><button class="btn line" id="reload">Tải lại</button> <button class="btn line" id="csv">Xuất file CSV</button></p><div id="orders"></div></section>
+<section data-s="products" hidden><h2>Sản phẩm</h2><p><button class="btn" id="add">+ Thêm sản phẩm</button></p><div id="plist"></div></section>
+<section data-s="settings" class="narrow" hidden><h2>Thông tin cửa hàng</h2><form id="sform">
+<label>Số điện thoại<input name="phone"></label><label>Zalo (số điện thoại hoặc liên kết https://)<input name="zalo"></label><label>Facebook (https://…)<input name="facebook" type="url" pattern="https://.*"></label><label>Instagram (https://…)<input name="instagram" type="url" pattern="https://.*"></label><label>TikTok (https://…)<input name="tiktok" type="url" pattern="https://.*"></label><label>Email<input name="email" type="email"></label><label>Địa chỉ<input name="address"></label><label>Thông tin chuyển khoản<textarea name="bank" rows="3"></textarea></label><label>Ghi chú trên trang sản phẩm<input name="notice"></label><button class="btn">Lưu</button></form></section>
+<section data-s="account" class="narrow" hidden><h2>Đổi mật khẩu</h2><form id="pw"><label>Mật khẩu mới (tối thiểu 10 ký tự)<input name="password" type="password" minlength="10" required autocomplete="new-password"></label><button class="btn">Đổi mật khẩu</button></form></section>
+</div>
+</main>
+<script src="/assets/config.js"></script>
+<script src="/assets/defaults.js"></script>
+<script src="/assets/api.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

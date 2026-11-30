@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giỏ hàng – HÓA BÀI</title>
+<meta name="description" content="Giỏ hàng và đặt mua HÓA BÀI.">
+<link rel="icon" href="/assets/img/logo-chemplay-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo-chemplay-192.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="cart">
+<header id="hdr"></header>
+<main>
+<div class="band"><div class="w"><h1>Giỏ hàng</h1><p>Kiểm tra sản phẩm và nhập thông tin nhận hàng.</p></div></div>
+<section class="w narrow"><div id="done" class="box" hidden></div><div id="cart"></div>
+<div id="checkout" hidden><h2>Thông tin nhận hàng</h2>
+<form id="order">
+<label>Họ và tên *<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
+<label>Số điện thoại *<input name="phone" required inputmode="tel" pattern="[0-9+ .]{8,15}" title="8–15 chữ số" autocomplete="tel"></label>
+<label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label>Địa chỉ nhận hàng *<textarea name="address" required minlength="5" maxlength="300" rows="2" autocomplete="street-address"></textarea></label>
+<label>Liên lạc qua<select name="contact_method"><option>Điện thoại</option><option>Zalo</option><option>Facebook</option><option>Email</option></select></label>
+<fieldset><legend>Phương thức thanh toán</legend><label class="ck"><input type="radio" name="payment" value="COD" checked> Thanh toán khi nhận hàng (COD)</label><label class="ck"><input type="radio" name="payment" value="Chuyển khoản"> Chuyển khoản ngân hàng</label><p id="bank" class="box" hidden></p></fieldset>
+<label>Ghi chú<textarea name="note" maxlength="500" rows="2" placeholder="Ví dụ: tên Facebook, thời gian liên hệ"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" name="agree" required> Tôi đồng ý để cửa hàng dùng thông tin trên để xử lý đơn hàng.</label>
+<p id="formMsg" role="status"></p>
+<button class="btn" id="send">Đặt hàng</button>
+</form></div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/defaults.js"></script>
+<script src="/assets/api.js"></script>
+<script src="/assets/common.js"></script>
+<script src="/assets/pages.js"></script>
+</body>
+</html>
