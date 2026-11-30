@@ -13,7 +13,23 @@
 <header id="hdr"></header>
 <main>
 <div class="band"><div class="w"><h1>Sản phẩm</h1><p>Chọn bộ bài theo cấp độ.</p></div></div>
-<section class="w"><p class="muted" id="notice"></p><div class="chips" id="filters"></div><div class="grid" id="products"></div></section>
+<section class="w">
+<div class="shop-search">
+<div class="shop-search-head">
+<h2 class="shop-search-title">KHÁM PHÁ SẢN PHẨM HÓA BÀI</h2>
+<p class="shop-search-desc">Tìm kiếm sản phẩm phù hợp với nhu cầu của bạn.</p>
+</div>
+<form class="shop-search-form" id="shopSearch" role="search">
+<span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+<input id="shopQ" type="search" placeholder="Nhập tên sản phẩm hoặc từ khóa..." aria-label="Tìm kiếm sản phẩm" autocomplete="off">
+<button type="button" class="shop-clear" id="shopClear" aria-label="Xóa từ khóa" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</form>
+<p class="shop-count" id="shopCount" aria-live="polite"></p>
+</div>
+<p class="muted" id="notice"></p>
+<div class="chips" id="filters"></div>
+<div class="grid" id="products"></div>
+</section>
 </main>
 <footer id="ftr"></footer>
 <script src="/assets/config.js"></script>

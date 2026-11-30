@@ -1,16 +1,51 @@
 const page=document.body.dataset.page;
 if(page==="home"||page==="shop"){
+  const isShop=page==="shop";
   API.products().then(list=>{
-    const el=$("#products");
-    el.innerHTML=list.map(productCard).join("")||"<p>Chưa có sản phẩm.</p>";
-    const f=$("#filters");
+    const el=$("#products"),f=$("#filters");
+    if(!isShop){
+      el.innerHTML=list.map(productCard).join("")||"<p>Chưa có sản phẩm.</p>";
+      if(f){
+        const grades=["Tất cả",...new Set(list.map(p=>p.grade).filter(Boolean))];
+        f.innerHTML=grades.map((g,i)=>'<button class="chip" aria-pressed="'+!i+'">'+esc(g)+'</button>').join("");
+        f.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;
+          [...f.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+          el.innerHTML=list.filter(p=>b.textContent==="Tất cả"||p.grade===b.textContent).map(productCard).join("")};
+      }
+      return;
+    }
+    // Trang sản phẩm: kết hợp từ khóa tìm kiếm + bộ lọc cấp độ, lọc ngay trên dữ liệu đã tải
+    const input=$("#shopQ"),form=$("#shopSearch"),clear=$("#shopClear"),count=$("#shopCount");
+    let grade="Tất cả";
     if(f){
       const grades=["Tất cả",...new Set(list.map(p=>p.grade).filter(Boolean))];
       f.innerHTML=grades.map((g,i)=>'<button class="chip" aria-pressed="'+!i+'">'+esc(g)+'</button>').join("");
       f.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;
         [...f.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
-        el.innerHTML=list.filter(p=>b.textContent==="Tất cả"||p.grade===b.textContent).map(productCard).join("")};
+        grade=b.textContent;render()};
     }
+    function render(){
+      const q=input?input.value:"";
+      const out=list.filter(p=>(grade==="Tất cả"||p.grade===grade)&&SEARCH.match(p,q));
+      el.innerHTML=out.length?out.map(productCard).join(""):'<p class="shop-empty">Không tìm thấy sản phẩm phù hợp.</p>';
+      if(count){
+        if(!q.trim()&&grade==="Tất cả")count.textContent=list.length+" sản phẩm";
+        else count.textContent=out.length?"Tìm thấy "+out.length+" sản phẩm"+(q.trim()?" cho “"+q.trim()+"”":""):"";
+      }
+    }
+    function syncUrl(){
+      const q=input?input.value.trim():"";
+      history.replaceState(null,"",location.pathname+(q?"?q="+encodeURIComponent(q):"")+location.hash);
+    }
+    if(input){
+      const init=new URLSearchParams(location.search).get("q")||"";
+      input.value=init;
+      if(clear)clear.hidden=!init;
+      input.addEventListener("input",()=>{if(clear)clear.hidden=!input.value.trim();render();syncUrl()});
+    }
+    if(form)form.addEventListener("submit",e=>e.preventDefault());
+    if(clear)clear.onclick=()=>{if(!input)return;input.value="";clear.hidden=true;render();syncUrl();input.focus()};
+    render();
   });
   settingsP.then(s=>{const n=$("#notice");if(n)n.textContent=s.notice||""});
 }

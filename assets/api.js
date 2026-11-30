@@ -12,9 +12,13 @@ const API=(()=>{
     if(!r.ok){const err=new Error((data&&(data.message||data.msg||data.error_description))||("Lỗi "+r.status));err.status=r.status;throw err}
     return data;
   }
+  let productsP=null;
   async function products(){
-    if(ready)try{return await req("/rest/v1/products?select=*&active=eq.true&order=sort.asc")}catch(e){console.warn(e)}
-    return HB_DEFAULTS.products;
+    if(productsP)return productsP;
+    return productsP=(async()=>{
+      if(ready)try{return await req("/rest/v1/products?select=*&active=eq.true&order=sort.asc")}catch(e){console.warn(e)}
+      return HB_DEFAULTS.products;
+    })();
   }
   async function settings(){
     if(ready)try{const r=await req("/rest/v1/settings?select=data&id=eq.1");if(r&&r[0])return{...HB_DEFAULTS.settings,...r[0].data}}catch(e){console.warn(e)}
