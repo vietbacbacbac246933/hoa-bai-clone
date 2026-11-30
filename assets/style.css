@@ -99,3 +99,17 @@ nav.always{display:flex;width:auto;padding:0}
 .logo{display:flex;align-items:center;gap:10px}
 .mark{width:48px;height:48px;border-radius:50%}
 .biglogo{margin:0 0 12px}
+/* Đội ngũ phát triển */
+.team{margin-top:24px;padding-top:0}
+.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.team-card{flex:1 1 280px;max-width:330px;gap:6px}
+.team-card h3{margin:0;font-size:.95rem;font-weight:600;line-height:1.35;color:var(--blue-d)}
+.team-name{margin:0;font-size:1rem;font-weight:600;line-height:1.4}
+.team-desc{margin:0;font-size:.9rem;line-height:1.55;color:var(--mut)}
+.team-card--wide{display:grid;grid-template-columns:1fr auto;align-items:center;flex-basis:100%;max-width:none;column-gap:24px}
+.team-card--wide .team-name{font-size:1.05rem;text-align:right}
+@media (max-width:640px){
+  .team-card,.team-card--wide{flex-basis:100%;max-width:none}
+  .team-card--wide{grid-template-columns:1fr}
+  .team-card--wide .team-name{text-align:left}
+}
